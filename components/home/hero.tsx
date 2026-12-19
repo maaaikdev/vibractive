@@ -6,7 +6,7 @@ import { products } from "@/lib/catalog";
 const facts = [
   { value: String(products.length), label: "piezas en el catálogo" },
   { value: "XS–XXXL", label: "tallas para mujer y hombre" },
-  { value: "[N]+", label: "[TU MÉTRICA: clientes, pedidos…]" },
+  { value: "500+", label: "pedidos" },
 ];
 
 export function Hero() {
