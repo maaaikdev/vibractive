@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Vibractive brand tokens — exact values from the original site (css/styles.css).
+ * shadcn/ui semantic tokens are mapped onto them, so every primitive
+ * (Button, Input, Sheet…) speaks the brand palette.
+ */
+:root {
+  /* Brand palette */
+  --ink: #17171f;
+  --ink-soft: #3a3a46;
+  --ink-muted: #4a4a56;
+  --on-dark: #e8eceb;
+  --mint: #e4f7f3;
+  --mint-strong: #cff1ea;
+  --teal: #6fd0be;
+  --pink: #c2185b;
+  --pink-deep: #9e1049;
+  --line: #e6ecea;
+  --tile: #f1f4f3;
+  /* Logo-only gradient stops */
+  --logo-violet: #8a4da6;
+  --logo-rose: #e0306e;
+
+  /* shadcn/ui semantic tokens */
+  --radius: 1.25rem;
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--pink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--mint-strong);
+  --secondary-foreground: var(--ink);
+  --muted: var(--tile);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--mint);
+  --accent-foreground: var(--ink);
+  --destructive: var(--pink-deep);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--pink);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-dark: var(--on-dark);
+  --color-mint: var(--mint);
+  --color-mint-strong: var(--mint-strong);
+  --color-teal: var(--teal);
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-line: var(--line);
+  --color-tile: var(--tile);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  /* One shadow scale, used sparingly */
+  --shadow-card: 0 1px 2px rgb(23 23 31 / 0.04), 0 8px 24px -12px rgb(23 23 31 / 0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  ::selection {
+    background: var(--mint-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Horizontal product rail on phones: native scroll + snap, hidden scrollbar */
+.rail {
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
