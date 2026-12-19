@@ -1,6 +1,7 @@
 import { ProductCard } from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
 
 /**
  * Shop.co-style catalog block: big heading, 4-up grid on desktop,
@@ -29,26 +30,34 @@ export function ProductSection({
           {intro && <p className="max-w-sm text-base text-ink-muted">{intro}</p>}
         </div>
 
-        <ul className="rail -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:mt-10 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {products.map((p) => (
-            <li key={p.id} className="flex w-[76%] shrink-0 snap-start sm:w-auto">
+            <li key={p.id} className="flex min-w-0">
               <ProductCard product={p} className="w-full" />
             </li>
           ))}
-          {products.length % 4 !== 0 && (
-            <li className="hidden lg:flex">
+          {/* Fill the empty slot of the last row: odd count on 2 columns, non-multiple of 4 on desktop */}
+          {(products.length % 2 !== 0 || products.length % 4 !== 0) && (
+            <li
+              className={cn(
+                "flex",
+                products.length % 2 === 0 && "hidden lg:flex",
+                products.length % 4 === 0 && "lg:hidden",
+              )}
+            >
               <a
                 href={viewAllHref}
-                className="flex aspect-[4/5] w-full flex-col justify-end rounded-[20px] bg-mint p-7 transition-colors duration-200 hover:bg-mint-strong"
+                className="flex aspect-[4/5] w-full flex-col justify-end rounded-[14px] bg-mint p-4 transition-colors duration-200 hover:bg-mint-strong sm:rounded-[20px] sm:p-7"
               >
-                <span className="font-display text-3xl leading-tight font-bold tracking-tight">Ver todo el catálogo</span>
-                <span className="mt-2 text-sm text-ink-soft">Mujer y hombre, todas las tallas</span>
+                <span className="font-display text-xl leading-tight font-bold tracking-tight sm:text-3xl">Ver todo el catálogo</span>
+                <span className="mt-2 text-[13px] text-ink-soft sm:text-sm">Mujer y hombre, todas las tallas</span>
               </a>
             </li>
           )}
         </ul>
 
-        <div className="mt-10 flex justify-center lg:hidden">
+        {/* On 2 columns an odd count already shows the "Ver todo" tile */}
+        <div className={cn("mt-10 flex justify-center lg:hidden", products.length % 2 !== 0 && "hidden")}>
           <Button asChild variant="outline" className="w-full sm:w-auto sm:px-14">
             <a href={viewAllHref}>Ver todo</a>
           </Button>

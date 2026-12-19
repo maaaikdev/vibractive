@@ -116,11 +116,3 @@
     animation-duration: 0.01ms !important;
   }
 }
-
-/* Horizontal product rail on phones: native scroll + snap, hidden scrollbar */
-.rail {
-  scrollbar-width: none;
-}
-.rail::-webkit-scrollbar {
-  display: none;
-}

@@ -61,9 +61,9 @@ export function CatalogSection() {
           {shown.length} {shown.length === 1 ? "producto" : "productos"}
         </p>
 
-        <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-12 min-[440px]:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {shown.map((p) => (
-            <li key={p.id} className="flex">
+            <li key={p.id} className="flex min-w-0">
               <ProductCard product={p} className="w-full" />
             </li>
           ))}

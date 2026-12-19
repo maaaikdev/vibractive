@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function RatingStars({ rating, className }: { rating?: { value: number; count: number }; className?: string }) {
   const value = rating?.value ?? 0;
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", className)}>
       <div className="flex" aria-hidden="true">
         {Array.from({ length: 5 }, (_, i) => {
           const fill = Math.max(0, Math.min(1, value - i));
